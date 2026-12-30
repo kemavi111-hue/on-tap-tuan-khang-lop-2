@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Tập Cuối Kì 1 - Tiếng Việt Lớp 2</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Quicksand & Nunito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Quicksand', 'Nunito', 'sans-serif'],
+                        body: ['Nunito', 'Quicksand', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FFFDF5',
+                        sun: '#FFB703',
+                        skysoft: '#E0F2FE',
+                        mintsoft: '#DCFCE7',
+                        berry: '#F43F5E',
+                        lavender: '#EDE9FE',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #FFFDF5 0%, #E0F2FE 50%, #FEF3C7 100%);
+            min-height: 100vh;
+            font-family: 'Quicksand', 'Nunito', sans-serif;
+            color: #1E293B;
+        }
+        .card-bounce {
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .card-bounce:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(14, 165, 233, 0.25);
+        }
+        .certificate-border {
+            background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+            border: 4px double #F59E0B;
+            box-shadow: 0 10px 25px -5px rgba(245, 158, 11, 0.25);
+        }
+        .custom-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #F1F5F9;
+            border-radius: 10px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #93C5FD;
+            border-radius: 10px;
+        }
+        /* Print styles for PDF / Printing Result Card */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .print-card {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+                break-inside: avoid;
+                margin-bottom: 16px;
+            }
+            .certificate-border {
+                border: 4px double #d97706 !important;
+                background: #fffbeb !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .animate-pop {
+            animation: popIn 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="p-3 sm:p-6 custom-scroll">
+
+    <!-- Thông báo Toast (Không dùng alert) -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 no-print max-w-xs w-full"></div>
+
+    <!-- Modal xác nhận (Không dùng confirm) -->
+    <div id="confirm-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl border-2 border-sky-200 animate-pop text-center">
+            <div class="w-14 h-14 bg-amber-100 text-amber-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="help-circle" class="w-8 h-8"></i>
+            </div>
+            <h3 id="confirm-title" class="text-xl font-bold text-slate-800 mb-2">Xác nhận</h3>
+            <p id="confirm-message" class="text-slate-600 mb-6 font-medium"></p>
+            <div class="flex gap-3 justify-center">
+                <button id="confirm-cancel" class="px-5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition">Quay lại</button>
+                <button id="confirm-ok" class="px-5 py-2.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-bold shadow-md transition">Đồng ý</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-5xl mx-auto">
+        <!-- Header -->
+        <header class="bg-white/90 backdrop-blur-md rounded-3xl p-4 sm:p-6 shadow-lg border-2 border-sky-100 mb-6 flex flex-col md:flex-row items-center justify-between gap-4 no-print">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-white shadow-md text-2xl">
+                    📚
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-extrabold text-sky-700 leading-tight">Ôn Tập Tiếng Việt Lớp 2</h1>
+                    <p class="text-xs sm:text-sm font-semibold text-amber-600">Bộ 5 đề ôn tập cuối kì 1 • Dành cho bé yêu 🌟</p>
+                </div>
+            </div>
+
+            <!-- Thanh công cụ Lưu trữ & Lịch sử -->
+            <div class="flex flex-wrap items-center justify-center gap-2">
+                <button onclick="showHistoryView()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-sm border border-indigo-200 transition">
+                    <i data-lucide="history" class="w-4 h-4"></i>
+                    <span>Lịch sử (<span id="history-count">0</span>)</span>
+                </button>
+                <button onclick="exportJSON()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-sm border border-emerald-200 transition" title="Tải về file sao lưu lịch sử">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    <span>Xuất JSON</span>
+                </button>
+                <label class="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold text-sm border border-amber-200 cursor-pointer transition" title="Khôi phục lịch sử từ file JSON">
+                    <i data-lucide="upload" class="w-4 h-4"></i>
+                    <span>Nhập JSON</span>
+                    <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="importJSON(event)">
+                </label>
+            </div>
+        </header>
+
+        <!-- VIEW 1: TRANG CHỦ -->
+        <main id="view-home" class="animate-pop">
+            <!-- Nhập tên học sinh -->
+            <section class="bg-white/95 rounded-3xl p-5 sm:p-6 shadow-md border-2 border-amber-200 mb-6 flex flex-col sm:flex-row items-center gap-4">
+                <div class="flex items-center gap-3 flex-1 w-full">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 flex items-center justify-center text-2xl shrink-0">🎒</div>
+                    <div class="w-full">
+                        <label for="student-name" class="block text-sm font-bold text-slate-700 mb-1">Họ và tên của bé (để ghi lên Giấy khen):</label>
+                        <input id="student-name" type="text" placeholder="Ví dụ: Võ Đại Tuấn Khang - Lớp 2D" 
+                               class="w-full px-4 py-2.5 rounded-2xl border-2 border-sky-200 focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none font-bold text-slate-800 bg-sky-50/40"
+                               oninput="saveStudentName(this.value)">
+                    </div>
+                </div>
+                <div class="text-xs sm:text-sm text-slate-600 bg-sky-50 px-4 py-3 rounded-2xl border border-sky-100 font-medium w-full sm:w-auto">
+                    💡 Kết quả được tự động lưu trên máy. Bấm <b>Xuất JSON</b> để sao lưu không lo mất nhé!
+                </div>
+            </section>
+
+            <!-- Danh sách 5 đề thi -->
+            <div class="mb-4 flex items-center justify-between">
+                <h2 class="text-lg sm:text-xl font-extrabold text-slate-800 flex items-center gap-2">
+                    <span>🎯</span> Chọn một đề để bắt đầu làm bài:
+                </h2>
+            </div>
+
+            <div id="exam-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-8">
+                <!-- Render bằng JS -->
+            </div>
+
+            <!-- Hướng dẫn ngắn -->
+            <div class="bg-white/80 rounded-3xl p-5 border border-sky-100 shadow-sm text-sm text-slate-600">
+                <h3 class="font-bold text-sky-800 mb-2 flex items-center gap-2">
+                    <i data-lucide="info" class="w-4 h-4"></i> Hướng dẫn nhỏ cho Bố/Mẹ & Bé:
+                </h3>
+                <ul class="list-disc pl-5 space-y-1 font-medium">
+                    <li>Bé đọc kỹ bài đọc phía trên trước khi chọn đáp án trắc nghiệm hoặc tự viết câu trả lời.</li>
+                    <li>Nếu bé nộp bài quá nhanh (dưới <b>2 phút / 120 giây</b>), hệ thống sẽ gắn cờ nhắc bé đọc đề cẩn thận hơn.</li>
+                    <li>Sau khi nộp bài, hãy bấm <b>In phiếu kết quả / Lưu PDF</b> để in ra hoặc gửi cho người thân nhé!</li>
+                </ul>
+            </div>
+        </main>
+
+        <!-- VIEW 2: LÀM BÀI THI -->
+        <main id="view-exam" class="hidden animate-pop">
+            <!-- Thanh trạng thái làm bài -->
+            <div class="sticky top-2 z-30 bg-white/95 backdrop-blur-md rounded-2xl p-3 sm:p-4 shadow-md border-2 border-sky-200 mb-5 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <button onclick="confirmGoHome()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition" title="Về trang chủ">
+                        <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                    </button>
+                    <div>
+                        <span id="exam-badge" class="text-xs font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">Đề 1</span>
+                        <h2 id="exam-title" class="text-base sm:text-lg font-extrabold text-sky-800 leading-tight">VƯỜN HOA CỦA BỐ</h2>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-50 border border-sky-200 text-sky-800 font-extrabold text-sm sm:text-base">
+                        <i data-lucide="clock" class="w-4 h-4 text-sky-600"></i>
+                        <span id="exam-timer">00:00</span>
+                    </div>
+                    <button onclick="confirmSubmit()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-extrabold shadow-md text-sm sm:text-base flex items-center gap-1.5 transition">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        <span>Nộp bài</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bài đọc -->
+            <section class="bg-amber-50/90 rounded-3xl p-5 sm:p-7 border-2 border-amber-200 shadow-sm mb-6">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="px-3 py-1 rounded-full bg-amber-200/70 text-amber-900 font-bold text-xs uppercase">📖 Bài đọc</span>
+                    <span id="exam-author" class="text-sm font-bold text-amber-800 italic"></span>
+                </div>
+                <div id="exam-passage" class="text-slate-800 text-base sm:text-lg leading-relaxed space-y-3 font-medium"></div>
+            </section>
+
+            <!-- Danh sách câu hỏi -->
+            <section id="exam-questions" class="space-y-5 mb-8">
+                <!-- Render bằng JS -->
+            </section>
+
+            <!-- Nút nộp bài cuối trang -->
+            <div class="flex justify-center mb-10">
+                <button onclick="confirmSubmit()" class="px-8 py-4 rounded-3xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-extrabold text-lg shadow-xl flex items-center gap-2 transition transform hover:scale-105">
+                    <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                    <span>Hoàn thành & Xem kết quả</span>
+                </button>
+            </div>
+        </main>
+
+        <!-- VIEW 3: KẾT QUẢ & GIẤY KHEN -->
+        <main id="view-result" class="hidden animate-pop">
+            <!-- Thanh hành động -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 no-print">
+                <button onclick="goHome()" class="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 font-bold border-2 border-slate-200 shadow-sm transition">
+                    <i data-lucide="home" class="w-4 h-4"></i> Về trang chủ
+                </button>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="retakeCurrentExam()" class="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-bold shadow-md transition">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Làm lại đề này
+                    </button>
+                    <button onclick="window.print()" class="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold shadow-md transition">
+                        <i data-lucide="printer" class="w-4 h-4"></i> In phiếu kết quả / Lưu PDF
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tổng quan điểm số -->
+            <section id="result-summary" class="bg-white rounded-3xl p-6 shadow-lg border-2 border-sky-200 mb-6 print-card">
+                <!-- Render bằng JS -->
+            </section>
+
+            <!-- Cảnh báo làm bài quá nhanh (nếu có) -->
+            <div id="fast-flag-banner" class="hidden mb-6 bg-rose-50 border-2 border-rose-300 rounded-3xl p-4 sm:p-5 flex items-start gap-3 print-card">
+                <div class="w-10 h-10 rounded-full bg-rose-200 text-rose-700 flex items-center justify-center shrink-0 text-xl">
+                    ⚡
+                </div>
+                <div>
+                    <h3 class="font-extrabold text-rose-700 text-base sm:text-lg">Cảnh báo: Làm bài quá nhanh!</h3>
+                    <p id="fast-flag-text" class="text-rose-800/90 text-sm sm:text-base font-medium mt-1"></p>
+                </div>
+            </div>
+
+            <!-- Giấy khen & Thông báo quà tặng -->
+            <section id="certificate-card" class="certificate-border rounded-3xl p-6 sm:p-8 mb-6 text-center relative overflow-hidden print-card">
+                <div class="text-4xl mb-2">🏆 🎀 🌟</div>
+                <p class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-amber-700 mb-1">Giấy khen & Lời nhắn yêu thương</p>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-rose-600 mb-2">CHÚC MỪNG BÉ <span id="cert-student-name" class="underline decoration-amber-400">HỌC SINH GIỎI</span>!</h2>
+                <p id="cert-exam-info" class="text-slate-700 font-bold mb-4 text-sm sm:text-base"></p>
+                <div class="bg-white/80 rounded-2xl p-4 sm:p-5 border border-amber-300 max-w-2xl mx-auto text-slate-800 font-medium text-sm sm:text-base leading-relaxed shadow-inner">
+                    <p class="mb-2">Cô/gia đình rất tự hào về sự chăm chỉ và cố gắng hoàn thành bài ôn tập cuối kì 1 của con! Mỗi lần luyện tập là một bước giúp con thêm tự tin và giỏi giang hơn.</p>
+                    <p class="font-bold text-amber-800">🎁 Thông báo quà tặng: Hẹn con một phần quà thật đặc biệt trong kỳ thi sắp tới! <u>Quà sẽ được gửi qua Bố/Mẹ để trao tận tay bé</u> ngay khi con hoàn thành tốt kỳ thi nhé! Yêu con rất nhiều! 💖</p>
+                </div>
+                <div class="mt-4 flex items-center justify-center gap-6 text-xs sm:text-sm font-bold text-amber-900/80">
+                    <span id="cert-date">Ngày: ...</span>
+                    <span>•</span>
+                    <span>Cố gắng phát huy nhé bé yêu!</span>
+                </div>
+            </section>
+
+            <!-- Chi tiết từng câu & Giải thích lỗi -->
+            <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border-2 border-slate-100 print-card">
+                <h3 class="text-lg sm:text-xl font-extrabold text-sky-800 mb-4 flex items-center gap-2">
+                    <i data-lucide="file-check-2" class="w-5 h-5 text-sky-600"></i>
+                    Giải thích chi tiết từng câu & Gợi ý học tập
+                </h3>
+                <div id="result-details" class="space-y-4">
+                    <!-- Render bằng JS -->
+                </div>
+            </section>
+        </main>
+
+        <!-- VIEW 4: LỊCH SỬ LÀM BÀI -->
+        <main id="view-history" class="hidden animate-pop">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <button onclick="goHome()" class="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 font-bold border-2 border-slate-200 shadow-sm transition">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Quay lại trang chủ
+                </button>
+                <button onclick="confirmClearHistory()" class="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold border border-rose-200 transition">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i> Xóa tất cả lịch sử
+                </button>
+            </div>
+
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-lg border-2 border-indigo-100">
+                <h2 class="text-xl font-extrabold text-indigo-800 mb-4 flex items-center gap-2">
+                    <i data-lucide="history" class="w-6 h-6"></i> Lịch sử làm bài của bé
+                </h2>
+                <div id="history-list" class="space-y-3">
+                    <!-- Render bằng JS -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="text-center text-xs sm:text-sm text-slate-500 font-semibold py-6 no-print">
+            Ứng dụng Ôn tập Tiếng Việt Lớp 2 • Thiết kế thân thiện cho bé tự luyện tập tại nhà ❤️
+        </footer>
+    </div>
+
+    <script>
+        // ============================================================
+        // DỮ LIỆU 5 BỘ ĐỀ THI (GIỮ NGUYÊN VĂN BẢN TỪ ĐỀ ÔN TẬP)
+        // ============================================================
+        const EXAMS = [
+            {
+                id: 'de1',
+                code: 'Đề 1 (T3)',
+                title: 'VƯỜN HOA CỦA BỐ',
+                author: '(Theo Nguyễn Ngọc Thuần)',
+                emoji: '🌻',
+                color: 'from-amber-400 to-orange-400',
+                bgLight: 'bg-amber-50',
+                borderCol: 'border-amber-200',
+                passage: [
+                    'Nhà tôi có khu vườn rất rộng. Bố trồng nhiều hoa. Buổi chiều làm đồng về, bố thường dẫn tôi ra vườn, hai bố con thi nhau tưới. Bố làm cho tôi một bình tưới nhỏ bằng cái thùng đựng sơn rất vừa tay. Bố lại lấy hộp lon gò thành cái vòi sen nữa. Bố hay bảo tôi nhắm mắt lại, sau đó dẫn tôi đi chạm từng bông hoa một. Bố nói:',
+                    '– Đố con hoa gì?',
+                    'Tôi luôn nói sai. Nhưng bố nói không sao cả, dần dần tôi sẽ nói đúng. Những buổi chiều tôi hay nhắm mắt sờ những bông hoa rồi tập đoán. Tôi đoán được hai loại hoa: hoa mồng gà và hoa hướng dương. Bố cười khà khà khen tiến bộ lắm! Một hôm khác, tôi đoán được ba loại hoa. Bố nói:',
+                    '– Phen này con sẽ đoán được hết các loại hoa của bố mất thôi!',
+                    'Và đúng như vậy, không bao lâu, tôi đã đoán được hết vườn hoa. Từ trong nhà ra ngoài vườn, tôi có thể chạm bất cứ loại cây nào và nói đúng tên của nó.'
+                ],
+                questions: [
+                    {
+                        id: 'q1', num: 1, type: 'mcq', points: 0.5, level: 'M1',
+                        text: 'Vườn nhà bạn nhỏ được bố bạn nhỏ trồng gì?',
+                        options: ['A. Trồng nhiều cây ăn quả', 'B. Trồng cây lúa', 'C. Trồng nhiều hoa', 'D. Trồng nhiều rau'],
+                        answer: 2,
+                        explanation: 'Trong bài đọc có câu: "Bố trồng nhiều hoa."'
+                    },
+                    {
+                        id: 'q2', num: 2, type: 'mcq', points: 0.5, level: 'M1',
+                        text: 'Bố đã làm cho bạn nhỏ đồ vật gì?',
+                        options: ['A. Một chiếc diều', 'B. Một bình tưới nhỏ', 'C. Một con búp bê', 'D. Một chiếc ô tô'],
+                        answer: 1,
+                        explanation: 'Bài đọc ghi rõ: "Bố làm cho tôi một bình tưới nhỏ bằng cái thùng đựng sơn rất vừa tay."'
+                    },
+                    {
+                        id: 'q3', num: 3, type: 'mcq', points: 0.5, level: 'M2',
+                        text: 'Hai bố con thường ra vườn vào lúc nào?',
+                        options: ['A. Sáng sớm, trước khi đi học.', 'B. Buổi trưa, sau bữa cơm.', 'C. Buổi chiều, khi bố làm đồng về.', 'D. Buổi tối, trước khi đi ngủ.'],
+                        answer: 2,
+                        explanation: 'Bài đọc viết: "Buổi chiều làm đồng về, bố thường dẫn tôi ra vườn, hai bố con thi nhau tưới."'
+                    },
+                    {
+                        id: 'q4', num: 4, type: 'mcq', points: 0.5, level: 'M2',
+                        text: 'Khi bạn nhỏ nhắm mắt lại, bố thường làm gì?',
+                        options: ['A. Dẫn bạn đi chạm từng bông hoa rồi đố bạn đó là hoa gì.', 'B. Hát cho bạn nghe.', 'C. Tưới hoa một mình.', 'D. Đọc truyện cho bạn nghe.'],
+                        answer: 0,
+                        explanation: 'Bài đọc viết: "Bố hay bảo tôi nhắm mắt lại, sau đó dẫn tôi đi chạm từng bông hoa một. Bố nói: – Đố con hoa gì?"'
+                    },
+                    {
+                        id: 'q5', num: 5, type: 'essay', points: 0.5, level: 'M2',
+                        text: 'Vì sao dần dần bạn nhỏ đoán được hết các loài hoa trong vườn?',
+                        sample: 'Vì những buổi chiều bạn nhỏ hay nhắm mắt sờ những bông hoa rồi tập đoán.',
+                        keywords: ['nhắm mắt', 'sờ', 'tập đoán', 'chăm chỉ', 'luyện tập', 'đoán'],
+                        explanation: 'Gợi ý chấm: Có ý "những buổi chiều bạn nhỏ hay nhắm mắt sờ những bông hoa rồi tập đoán" hoặc "chăm chỉ luyện tập".'
+                    },
+                    {
+                        id: 'q6', num: 6, type: 'essay', points: 1, level: 'M3',
+                        text: 'Em đã làm gì để chăm sóc cây và hoa?',
+                        sample: 'Em đã tưới cây, nhổ cỏ và bắt sâu để chăm sóc cây và hoa.',
+                        keywords: ['tưới', 'bắt sâu', 'nhổ cỏ', 'bón phân', 'chăm sóc'],
+                        explanation: 'Gợi ý chấm: Nêu được hành động chăm sóc cây và hoa như tưới cây, bắt sâu, nhổ cỏ, bón phân...'
+                    },
+                    {
+                        id: 'q7', num: 7, type: 'mcq', points: 1, level: 'M1',
+                        text: 'Từ nào là từ chỉ hoạt động?',
+                        options: ['A. xanh tươi', 'B. khu vườn', 'C. tưới', 'D. hoa hồng'],
+                        answer: 2,
+                        explanation: '"tưới" là từ chỉ hoạt động; "xanh tươi" chỉ đặc điểm; "khu vườn", "hoa hồng" chỉ sự vật.'
+                    },
+                    {
+                        id: 'q8', num: 8, type: 'mcq', points: 0.5, level: 'M2',
+                        text: 'Câu nào là câu nêu đặc điểm?',
+                        options: ['A. Hoa hướng dương vàng tươi.', 'B. Bố trồng hoa trong khu vườn.', 'C. Em tưới nước cho cây.', 'D. Bố dẫn tôi ra vườn hoa.'],
+                        answer: 0,
+                        explanation: '"vàng tươi" là từ chỉ đặc điểm màu sắc của hoa hướng dương; các câu B, C, D là câu nêu hoạt động.'
+                    },
+                    {
+                        id: 'q9', num: 9, type: 'exact_text', points: 0.5, level: 'M3',
+                        text: 'Đặt dấu phẩy vào chỗ thích hợp trong câu sau rồi viết lại câu: "Vườn nhà em có hoa hồng hoa cúc và hoa hướng dương."',
+                        correctText: 'Vườn nhà em có hoa hồng, hoa cúc và hoa hướng dương.',
+                        explanation: 'Dùng dấu phẩy để ngăn cách các từ ngữ chỉ các loại hoa được liệt kê: "Vườn nhà em có hoa hồng, hoa cúc và hoa hướng dương."'
+                    }
+                ]
+            },
+            {
+                id: 'de2',
+                code: 'Đề 2 (T2)',
+                title: 'QUẢ TÁO CỦA BÁC HỒ',
+                author: '(Theo Bác Hồ kính yêu)',
+                emoji: '🍎',
+                color: 'from-rose-400 to-pink-500',
+                bgLight: 'bg-rose-50',
+                borderCol: 'border-rose-200',
+                passage: [
+                    'Hôm ấy, ông thị trưởng thành phố Pa-ri mở tiệc đón Bác. Tiệc tan, mọi người mời Bác ra phòng lớn uống nước. Bác vui vẻ đứng dậy và cầm theo một quả táo. Nhiều người trông thấy ngạc nhiên, nhiều con mắt tò mò, chú ý.',
+                    'Bác ra đến ngoài thì có một nhóm thiếu nhi ríu rít chạy tới chào. Bác tươi cười bế một bé gái nhỏ nhất lên và cho em quả táo. Mọi người bấy giờ mới vỡ lẽ và rất cảm động trước cử chỉ đầy tình thương yêu của Bác.',
+                    'Ngày hôm sau, câu chuyện Quả táo của Bác Hồ đã được các báo ở Pháp đăng tin. Một số bài báo còn kể rằng em bé khi nhận được quả táo đó thì giữ khư khư trong tay, ai xin cũng không cho. Lúc về nhà, em để quả táo trên bàn học. Cha mẹ em bảo em ăn, em trả lời: "Đó là quả táo Bác Hồ cho con, con sẽ giữ thật lâu để làm kỷ niệm".'
+                ],
+                questions: [
+                    {
+                        id: 'q1', num: 1, type: 'mcq', points: 0.5, level: 'M1',
+                        text: 'Bác Hồ dự tiệc ở đâu?',
+                        options: ['A. Tại thủ đô Hà Nội.', 'B. Tại thành phố Pa-ri (nước Pháp).', 'C. Tại quê hương Nghệ An của Bác.'],
+                        answer: 1,
+                        explanation: 'Ngay câu đầu tiên bài đọc viết: "Hôm ấy, ông thị trưởng thành phố Pa-ri mở tiệc đón Bác."'
+                    },
+                    {
+                        id: 'q2', num: 2, type: 'mcq', points: 0.5, level: 'M1',
+                        text: 'Khi tiệc tan, Bác Hồ làm gì?',
+                        options: ['A. Lấy nước uống.', 'B. Cầm theo một quả táo.', 'C. Chào các em thiếu nhi.'],
+                        answer: 1,
+                        explanation: 'Bài đọc ghi: "Tiệc tan, mọi người mời Bác ra phòng lớn uống nước. Bác vui vẻ đứng dậy và cầm theo một quả táo."'
+                    },
+                    {
+                        id: 'q3', num: 3, type: 'mcq', points: 0.5, level: 'M2',
+                        text: 'Khi tiệc tan, mọi người mời Bác ra phòng lớn uống nước, điều gì khiến nhiều người ngạc nhiên và chú ý?',
+                        options: ['A. Bác không ra phòng lớn uống nước.', 'B. Bác vui vẻ đứng dậy và cầm theo một quả táo.', 'C. Bác nán lại trò chuyện với ông thị trưởng.'],
+                        answer: 1,
+                        explanation: 'Mọi người ngạc nhiên và tò mò vì "Bác vui vẻ đứng dậy và cầm theo một quả táo."'
+                    },
+                    {
+                        id: 'q4', num: 4, type: 'mcq', points: 0.5, level: 'M2',
+                        text: 'Vì sao mọi người ngạc nhiên và tò mò khi thấy Bác Hồ cầm theo một quả táo ra ngoài phòng tiệc?',
+                        options: ['A. Vì mọi người cho rằng việc làm đó không đúng.', 'B. Vì mọi người chưa hiểu Bác dùng quả táo làm gì.', 'C. Vì họ thấy cảm động.'],
+                        answer: 1,
+                        explanation: 'Khi Bác ra ngoài cho bé gái quả táo, mọi người mới "vỡ lẽ", tức là lúc trước chưa hiểu Bác dùng quả táo làm gì.'
+                    },
+                    {
+                        id: 'q5', num: 5, type: 'essay', points: 1, level: 'M2',
+                        text: 'Viết một câu nêu suy nghĩ hoặc nhận xét của em về việc Bác Hồ cho bé gái nhỏ quả táo?',
+                        sample: 'Em thấy Bác Hồ rất yêu thương trẻ em.',
+                        keywords: ['yêu thương', 'quan tâm', 'trìu mến', 'yêu', 'thương', 'tốt bụng', 'tuyệt vời'],
+                        explanation: 'Gợi ý chấm: Câu có ý Bác rất yêu thương, quan tâm, trìu mến trẻ em.'
+                    },
+                    {
+                        id: 'q6', num: 6, type: 'essay', points: 1, level: 'M3',
+                        text: 'Câu chuyện giúp em hiểu điều gì về tình cảm của Bác Hồ?',
+                        sample: 'Tình cảm của Bác Hồ dành cho thiếu nhi rất bao la, gần gũi và nhẹ nhàng.',
+                        keywords: ['bao la', 'gần gũi', 'yêu thương', 'nhẹ nhàng', 'tình cảm', 'thiếu nhi'],
+                        explanation: 'Gợi ý chấm: Tình cảm của Bác rất bao la, gần gũi, yêu thương thiếu nhi.'
+                    },
+                    {
+                        id: 'q7', num: 7, type: 'mcq', points: 0.5, level: 'M1',
+                        text: 'Câu nào là câu giới thiệu?',
+                        options: ['A. Bác cầm theo một quả táo.', 'B. Quả táo là của Bác Hồ.', 'C. Em nhỏ rất vui.'],
+                        answer: 1,
+                        explanation: 'Câu giới thiệu thường có từ "là" để giới thiệu về sự vật/người: "Quả táo là của Bác Hồ."'
+                    },
+                    {
+                        id: 'q8', num: 8, type: 'mcq', points: 0.5, level: 'M2',
+                        text: 'Từ nào sau đây chỉ đặc điểm?',
+                        options: ['A. Quả táo', 'B. Chạy', 'C. Xinh đẹp'],
+                        answer: 2,
+                        explanation: '"Xinh đẹp" là từ chỉ đặc điểm. "Quả táo" chỉ sự vật, "Chạy" chỉ hoạt động.'
+                    },
+                    {
+                        id: 'q9', num: 9, type: 'essay', points: 1, level: 'M3',
+                        text: 'Đặt một câu nêu đặc điểm của một bạn trong lớp.',
+                        sample: 'Linh Chi có mái tóc rất dài.',
+                        keywords: ['cao', 'thấp', 'chăm chỉ', 'xinh', 'giỏi', 'dài', 'ngắn', 'hiền', 'vui vẻ', 'tròn', 'trắng'],
+                        explanation: 'Gợi ý chấm: Câu có từ chỉ đặc điểm như cao, thấp, chăm chỉ, xinh xắn, học giỏi, tóc dài...'
+                    }
+                ]
+            },
+            {
+                id: 'de3',
+                code: 'Đề 3 (T4)',
+                title: 'ĐỒNG HỒ BÁO THỨC',
+                author: '(Võ Thị Xuân Hà)',
+                emoji: '⏰',
+                color: 'from-sky-400 to-blue-500',
+                bgLight: 'bg-sky-50',
+                borderCol: 'border-sky-200',
+                passage: [
+                    'Tôi là một chiếc đồng hồ báo thức. Họ hàng tôi có nhiều kiểu dáng. Tôi thì có hình tròn. Trong thân tôi có bốn chiếc kim. Kim giờ màu đỏ, chạy chậm rãi theo từng giờ. Kim phút màu xanh, chạy nhanh theo nhịp phút. Kim giây màu vàng, hối hả cho kịp từng giây lướt qua. Chiếc kim còn lại là kim hẹn giờ. Gương mặt cũng chính là thân tôi. Thân tôi được bảo vệ bằng một tấm kính trong suốt, nhìn rõ từng chiếc kim đang chạy. Mỗi khi tôi reo lên, bạn nhớ thức dậy nhé!'
+                ],
+                questions: [
+                    {
+                        id: 'q1', num: 1, type: 'mcq', points: 0.5, level: 'M1',
+                        text: 'Bạn đồng hồ báo thức trong đoạn văn có hình gì?',
+                        options: ['A. Bạn ấy có nhiều kiểu dáng khác nhau.', 'B. Bạn ấy hình tròn.', 'C. Bạn ấy hình vuông.', 'D. Bạn ấy hình tam giác'],
+                        answer: 1,
+                        explanation: 'Bài đọc viết: "Tôi thì có hình tròn."'
+                    },
+                    {
+                        id: 'q2', num: 2, type: 'mcq', points: 0.5, level: 'M1',
+                        text: 'Trong thân đồng hồ có mấy chiếc kim?',
+                        options: ['A. Một chiếc kim', 'B. Hai chiếc kim', 'C. Ba chiếc kim', 'D. Bốn chiếc kim'],
+                        answer: 3,
+                        explanation: 'Bài đọc viết: "Trong thân tôi có bốn chiếc kim."'
+                    },
+                    {
+                        id: 'q3', num: 3, type: 'mcq', points: 0.5, level: 'M1',
+                        text: 'Chiếc kim màu vàng trong đồng hồ báo thức là chiếc kim chỉ gì?',
+                        options: ['A. Kim phút', 'B. Kim giây', 'C. Kim giờ', 'D. Kim báo thức'],
+                        answer: 1,
+                        explanation: 'Bài đọc viết: "Kim giây màu vàng, hối hả cho kịp từng giây lướt qua."'
+                    },
+                    {
+                        id: 'q4', num: 4, type: 'mcq', points: 0.5, level: 'M2',
+                        text: 'Công dụng của chiếc đồng hồ báo thức?',
+                        options: ['A. Xem giờ', 'B. Báo thức', 'C. Xem giờ và báo thức', 'D. Không có công dụng gì'],
+                        answer: 2,
+                        explanation: 'Đồng hồ báo thức vừa dùng để xem giờ vừa dùng để báo thức.'
+                    },
+                    {
+                        id: 'q5', num: 5, type: 'mcq', points: 0.5, level: 'M2',
+                        text: 'Từ chỉ đặc điểm trong câu sau: "Kim phút màu xanh, chạy nhanh theo nhịp phút."',
+                        options: ['A. kim phút, xanh', 'B. nhanh, nhịp', 'C. xanh, nhanh', 'D. xanh'],
+                        answer: 2,
+                        explanation: '"xanh" chỉ đặc điểm màu sắc, "nhanh" chỉ đặc điểm tốc độ.'
+                    },
+                    {
+                        id: 'q6', num: 6, type: 'fill_blanks', points: 0.5, level: 'M3',
+                        text: 'Điền c hoặc k thích hợp vào chỗ chấm:',
+                        items: [
+                            { prefix: '', suffix: 'ết quả', answer: 'k' },
+                            { prefix: '', suffix: 'on kiến', answer: 'c' },
+                            { prefix: '', suffix: 'ết thúc', answer: 'k' },
+                            { prefix: 'trẻ ', suffix: 'on', answer: 'c' }
+                        ],
+                        explanation: 'Quy tắc chính tả: điền "k" trước e, ê, i (kết quả, kết thúc); điền "c" trước các chữ còn lại (con kiến, trẻ con).'
+                    },
+                    {
+                        id: 'q7', num: 7, type: 'mcq', points: 0.5, level: 'M3',
+                        text: 'Câu nào dưới đây là câu giới thiệu?',
+                        options: ['A. Tôi là một chiếc đồng hồ báo thức.', 'B. Chiếc đồng hồ hình tròn', 'C. Chiếc đồng hồ màu xanh', 'D. Chiếc đồng hồ nhỏ'],
+                        answer: 0,
+                        explanation: 'Câu "Tôi là một chiếc đồng hồ báo thức." là câu giới thiệu có từ "là".'
+                    },
+                    {
+                        id: 'q8', num: 8, type: 'mcq', points: 0.5, level: 'M3',
+                        text: 'Tìm từ chỉ hoạt động trong câu sau: "Mỗi khi tôi reo lên, bạn nhớ thức dậy nhé!"',
+                        options: ['A. tôi', 'B. thức dậy', 'C. reo lên', 'D. thức dậy, reo lên'],
+                        answer: 3,
+                        explanation: 'Cả hai từ "thức dậy" và "reo lên" đều là từ chỉ hoạt động.'
+                    },
+                    {
+                        id: 'q9', num: 9, type: 'classify', points: 1, level: 'M3',
+                        text: 'Em hãy sắp xếp các từ sau vào nhóm thích hợp: chiếc đồng hồ, chạy, kim phút, tôi, bay.',
+                        words: ['chiếc đồng hồ', 'chạy', 'kim phút', 'tôi', 'bay'],
+                        groups: [
+                            { key: 'suvat', label: 'Từ chỉ sự vật', answers: ['chiếc đồng hồ', 'kim phút', 'tôi'] },
+                            { key: 'hoatdong', label: 'Từ chỉ hoạt động', answers: ['chạy', 'bay'] }
+                        ],
+                        explanation: 'Từ chỉ sự vật: chiếc đồng hồ, kim phút, tôi. Từ chỉ hoạt động: chạy, bay.'
+                    },
+                    {
+                        id: 'q10', num: 10, type: 'essay', points: 1, level: 'M3',
+                        text: 'Em hãy đặt một câu nêu hoạt động của em và các bạn trong giờ học.',
+                        sample: 'Bạn Nhật, Hiền Anh và tôi đang làm bài tập.',
+                        keywords: ['học', 'viết', 'đọc', 'làm bài', 'phát biểu', 'nghe giảng', 'thảo luận'],
+                        explanation: 'Gợi ý chấm: Câu nêu hoạt động trong giờ học (ví dụ: làm bài tập, viết bài, đọc sách, nghe cô giảng...).'
+                    }
+                ]
+            },
+            {
+                id: 'de4',
+                code: 'Đề 4 (T5)',
+                title: 'TÌNH BẠN CỦA THỎ CON',
+                author: '(Theo truyện kể cho bé)',
+                emoji: '🐰',
+                color: 'from-violet-400 to-purple-500',
+                bgLight: 'bg-violet-50',
+                borderCol: 'border-violet-200',
+                passage: [
+                    'Mùa đông, trời lạnh buốt. Thỏ con đi tìm cái ăn. Thỏ tìm mãi, tìm mãi và thấy hai cây củ cải trắng rất tươi. Nó nhổ củ cải và đi về nhà. Trên đường về, Thỏ chợt nghĩ đến Dê con chắc chẳng có gì ăn. Nó bèn đến nhà Dê. Dê đi vắng, Thỏ để một củ cải trên bàn của Dê rồi ra về.',
+                    'Dê con đi kiếm ăn. Nó kiếm được một cái bắp cải, ăn một nửa, để dành một nửa cho ngày sau. Vừa mở cửa, Dê ngạc nhiên thấy củ cải trắng nằm ngon lành trên bàn. Nó chợt nghĩ đến trời lạnh thế này, chắc Hươu con không kiếm được gì ăn. Nó bèn đến nhà Hươu. Hươu đi vắng, Dê đặt củ cải trắng lên bàn của Hươu rồi ra về.',
+                    'Hươu về thấy củ cải trắng thì thích lắm, định ăn nhưng chợt nghĩ đến Thỏ con. Hươu vội đến nhà Thỏ. Thỏ đang ngủ. Hươu lặng lẽ đặt củ cải trên bàn rồi ra về. Thỏ tỉnh dậy, vô cùng ngạc nhiên khi nhìn thấy củ cải trắng. Nó hiểu rằng: Những người bạn tốt đã đem củ cải đến.'
+                ],
+                questions: [
+                    {
+                        id: 'q1', num: 1, type: 'mcq', points: 0.5, level: 'M1',
+                        text: 'Thỏ nghĩ đến ai khi kiếm được củ cải trắng?',
+                        options: [
+                            'A. Thỏ nghĩ đến mẹ đang ốm ở nhà và mang củ cải về cho mẹ.',
+                            'B. Thỏ nghĩ đến Dê không kiếm được gì ăn và mang củ cải đến cho Dê.',
+                            'C. Thỏ nghĩ đến Hươu không kiếm được gì ăn và mang củ cải đến cho Hươu.',
+                            'D. Thỏ nghĩ đến những người nghèo khó và mang củ cải đi cho họ.'
+                        ],
+                        answer: 1,
+                        explanation: 'Trong bài đọc: "Trên đường về, Thỏ chợt nghĩ đến Dê con chắc chẳng có gì ăn. Nó bèn đến nhà Dê."'
+                    },
+                    {
+                        id: 'q2', num: 2, type: 'mcq', points: 0.5, level: 'M1',
+                        text: 'Dê nghĩ đến ai khi thấy củ cải trắng?',
+                        options: [
+                            'A. Dê nghĩ đến Thỏ không có cái gì ăn và mang củ cải đến cho Thỏ.',
+                            'B. Dê nghĩ đến Hươu không có cái gì ăn và mang củ cải đến cho Hươu.',
+                            'C. Dê nghĩ đến chị đang làm việc vất vả và mang củ cải đến cho chị.',
+                            'D. Dê nghĩ đến Thỏ và Hươu đang vất vả làm việc nên mang sang chia cho hai bạn.'
+                        ],
+                        answer: 1,
+                        explanation: 'Trong bài đọc: "Nó chợt nghĩ đến trời lạnh thế này, chắc Hươu con không kiếm được gì ăn. Nó bèn đến nhà Hươu."'
+                    },
+                    {
+                        id: 'q3', num: 3, type: 'mcq', points: 0.5, level: 'M1',
+                        text: 'Khi thấy củ cải trắng, Hươu nghĩ đến ai?',
+                        options: [
+                            'A. Hươu nghĩ đến Thỏ không có gì ăn và mang củ cải đến cho Thỏ.',
+                            'B. Hươu nghĩ đến Dê không có gì ăn và mang củ cải đến cho Dê.',
+                            'C. Hươu nghĩ đến cả Thỏ và Dê và mang củ cải đến rủ hai bạn cùng ăn.',
+                            'D. Hươu nghĩ đến mẹ đang ốm nên mang củ cải qua cho mẹ.'
+                        ],
+                        answer: 0,
+                        explanation: 'Trong bài đọc: "Hươu về thấy củ cải trắng thì thích lắm, định ăn nhưng chợt nghĩ đến Thỏ con. Hươu vội đến nhà Thỏ."'
+                    },
+                    {
+                        id: 'q4', num: 4, type: 'mcq', points: 0.5, level: 'M2',
+                        text: 'Vì sao Thỏ rất ngạc nhiên khi tỉnh dậy?',
+                        options: [
+                            'A. Vì thấy Dê và Hươu đang ngồi trong nhà mình.',
+                            'B. Vì thấy củ cải trắng xuất hiện trên bàn của mình.',
+                            'C. Vì thấy rất nhiều củ cải trắng trong vườn.',
+                            'D. Vì thấy Hươu mang bắp cải đến tặng.'
+                        ],
+                        answer: 1,
+                        explanation: 'Trong bài đọc: "Thỏ tỉnh dậy, vô cùng ngạc nhiên khi nhìn thấy củ cải trắng."'
+                    },
+                    {
+                        id: 'q5', num: 5, type: 'essay', points: 1, level: 'M2',
+                        text: 'Câu chuyện muốn khuyên chúng ta điều gì?',
+                        sample: 'Câu chuyện muốn khuyên chúng ta phải biết quan tâm và chia sẻ với bạn bè.',
+                        keywords: ['yêu thương', 'quan tâm', 'chia sẻ', 'giúp đỡ', 'bạn bè', 'nhường nhịn'],
+                        explanation: 'Gợi ý chấm: Khuyên chúng ta phải biết yêu thương, quan tâm, chia sẻ với bạn bè.'
+                    },
+                    {
+                        id: 'q6', num: 6, type: 'multi_essay', points: 1, level: 'M2',
+                        text: 'Tìm từ chỉ đặc điểm điền vào chỗ trống để tạo thành câu thích hợp:',
+                        prompts: [
+                            'a. Thỏ con rất ...',
+                            'b. Cô giáo em tính tình ...',
+                            'c. Mái tóc của mẹ em ...',
+                            'd. Những chồi lá non ...'
+                        ],
+                        sample: 'a. nhanh nhẹn | b. hiền từ | c. rất dài | d. xanh biếc',
+                        explanation: 'Gợi ý chấm: Các từ điền vào phải là từ chỉ đặc điểm (VD: nhanh nhẹn, hiền từ, dài/đen mượt, xanh biếc/xanh tươi).'
+                    },
+                    {
+                        id: 'q7', num: 7, type: 'matching', points: 1, level: 'M2',
+                        text: 'Nối đúng:',
+                        pairs: [
+                            { left: 'Em cảm thấy rất vui!', right: 'Bộc lộ cảm xúc' },
+                            { left: 'Mẹ có quý bạn Tùng không ạ?', right: 'Hỏi điều chưa biết' },
+                            { left: 'Hưởng là bạn thân nhất của em.', right: 'Kể lại sự việc' }
+                        ],
+                        explanation: 'Câu "Em cảm thấy rất vui!" là bộc lộ cảm xúc; câu có dấu "?" là hỏi điều chưa biết; câu còn lại là kể lại sự việc.'
+                    },
+                    {
+                        id: 'q8', num: 8, type: 'fill_blanks', points: 1, level: 'M3',
+                        text: 'Điền vào chỗ chấm g hay gh:',
+                        items: [
+                            { prefix: 'Lên thác xuống ', suffix: 'ềnh', answer: 'gh' },
+                            { prefix: '', suffix: 'an cóc tía', answer: 'g' },
+                            { prefix: 'Áo ', suffix: 'ấm đi đêm', answer: 'g' },
+                            { prefix: '', suffix: 'i lòng tạc dạ', answer: 'gh' }
+                        ],
+                        explanation: 'Quy tắc chính tả: điền "gh" trước e, ê, i (ghềnh, ghi); điền "g" trước các chữ còn lại (gan, gấm).'
+                    }
+                ]
+            },
+            {
+                id: 'de5',
+                code: 'Đề 5',
+                title: 'CÁI BÀN HỌC CỦA TÔI',
+                author: '(Cao Nguyệt Nguyên)',
+                emoji: '🪑',
+                color: 'from-emerald-400 to-teal-500',
+                bgLight: 'bg-emerald-50',
+                borderCol: 'border-emerald-200',
+                passage: [
+                    'Bố tôi làm nghề thợ mộc. Ngày tôi chuẩn bị vào lớp Một, bố tặng tôi một món quà đặc biệt. Đó là một cái bàn nhỏ xinh tự tay bố đóng.',
+                    'Năm nay, tôi đã lên lớp Hai nhưng màu gỗ vẫn còn vàng óng, mặt bàn nhẵn và sạch sẽ. Mặt bàn không quá rộng nhưng đủ để tôi đặt một chiếc đèn học và những quyển sách. Bên dưới bàn có hai ngăn nhỏ để tôi đựng đồ dùng học tập. Tôi rất thích hai ngăn bàn này vì nó giống như một kho báu bí mật. Dưới chân bàn, bố còn đóng một thanh gỗ ngang để tôi gác lên mỗi khi mỏi chân. Ở một góc bàn, bố khắc dòng chữ "Tặng con trai yêu thương!".',
+                    'Với tôi, đây là cái bàn đẹp nhất trên đời. Mỗi khi ngồi vào bàn học, tôi lại thấy thân quen và ấm áp như có bố ngồi bên cạnh.'
+                ],
+                questions: [
+                    {
+                        id: 'q1', num: 1, type: 'mcq', points: 0.5, level: 'M1',
+                        text: 'Bố bạn nhỏ làm nghề gì?',
+                        options: ['A. Thợ xây', 'B. Thợ mộc', 'C. Thợ điện', 'D. Thợ hàn'],
+                        answer: 1,
+                        explanation: 'Ngay câu đầu bài đọc: "Bố tôi làm nghề thợ mộc."'
+                    },
+                    {
+                        id: 'q2', num: 2, type: 'mcq', points: 0.5, level: 'M1',
+                        text: 'Ngày bạn nhỏ vào lớp Một, bố tặng bạn nhỏ món quà gì?',
+                        options: ['A. Một cái bàn nhỏ xinh tự tay bố đóng', 'B. Một chiếc xe đạp', 'C. Một cái cặp đẹp', 'D. Một đôi giày mới'],
+                        answer: 0,
+                        explanation: 'Bài đọc viết: "Đó là một cái bàn nhỏ xinh tự tay bố đóng."'
+                    },
+                    {
+                        id: 'q3', num: 3, type: 'mcq', points: 0.5, level: 'M2',
+                        text: 'Chiếc bàn được làm từ chất liệu gì?',
+                        options: ['A. Kim loại', 'B. Nhựa', 'C. Gỗ', 'D. Cao su'],
+                        answer: 2,
+                        explanation: 'Bài đọc nhắc đến "màu gỗ vẫn còn vàng óng" và "thanh gỗ ngang", nên chiếc bàn làm từ gỗ.'
+                    },
+                    {
+                        id: 'q4', num: 4, type: 'mcq', points: 0.5, level: 'M2',
+                        text: 'Vì sao bạn nhỏ rất thích hai ngăn bàn?',
+                        options: ['A. Vì hai ngăn bàn rất rộng.', 'B. Vì hai ngăn bàn có màu sắc đẹp.', 'C. Vì hai ngăn bàn giống như một kho báu bí mật.', 'D. Vì hai ngăn bàn do bạn nhỏ tự đóng.'],
+                        answer: 2,
+                        explanation: 'Bài đọc viết: "Tôi rất thích hai ngăn bàn này vì nó giống như một kho báu bí mật."'
+                    },
+                    {
+                        id: 'q5', num: 5, type: 'essay', points: 1, level: 'M2',
+                        text: 'Đối với bạn nhỏ, cái bàn bố tặng là cái bàn như thế nào?',
+                        sample: 'Đối với bạn nhỏ, đây là cái bàn đẹp nhất trên đời.',
+                        keywords: ['đẹp nhất', 'thân quen', 'ấm áp'],
+                        explanation: 'Gợi ý chấm: Là cái bàn đẹp nhất trên đời, thân quen và ấm áp.'
+                    },
+                    {
+                        id: 'q6', num: 6, type: 'essay', points: 1, level: 'M3',
+                        text: 'Nếu được bố hoặc mẹ tặng một món quà do chính tay bố hoặc mẹ làm, em sẽ làm gì để thể hiện tình yêu thương và sự trân trọng món quà ấy?',
+                        sample: 'Em sẽ giữ gìn nó cẩn thận, thường xuyên lau chùi sạch sẽ và cảm ơn bố mẹ.',
+                        keywords: ['giữ gìn', 'cẩn thận', 'lau chùi', 'sạch sẽ', 'cảm ơn', 'trân trọng', 'bảo quản'],
+                        explanation: 'Gợi ý chấm: Giữ gìn cẩn thận, lau chùi sạch sẽ, cảm ơn bố mẹ...'
+                    },
+                    {
+                        id: 'q7', num: 7, type: 'mcq', points: 0.5, level: 'M1',
+                        text: 'Từ nào chỉ hoạt động trong các từ sau?',
+                        options: ['A. Đôi mắt', 'B. Chạy nhảy', 'C. Cây phượng', 'D. Bàn ghế'],
+                        answer: 1,
+                        explanation: '"Chạy nhảy" là từ chỉ hoạt động. Các từ còn lại là từ chỉ sự vật.'
+                    },
+                    {
+                        id: 'q8', num: 8, type: 'mcq', points: 0.5, level: 'M2',
+                        text: 'Câu nào là câu nêu đặc điểm?',
+                        options: ['A. Đôi mắt em bé tròn xoe.', 'B. Bố em là kĩ sư.', 'C. Em đang phụ mẹ nấu cơm.', 'D. Bạn Hoa tưới cây trong vườn.'],
+                        answer: 0,
+                        explanation: '"tròn xoe" là từ chỉ đặc điểm của đôi mắt.'
+                    },
+                    {
+                        id: 'q9', num: 9, type: 'essay', points: 1, level: 'M3',
+                        text: 'Viết một câu nêu đặc điểm của một người thân trong gia đình.',
+                        sample: 'Ba của em rất cao.',
+                        keywords: ['cao', 'thấp', 'hiền', 'đẹp', 'xinh', 'tốt bụng', 'khỏe', 'vui vẻ', 'trẻ', 'già', 'chăm chỉ'],
+                        explanation: 'Gợi ý chấm: Câu nêu đặc điểm của bố, mẹ, ông, bà, anh, chị, em...'
+                    }
+                ]
+            }
+        ];
+
+        // ============================================================
+        // TRẠNG THÁI ỨNG DỤNG & LOCAL STORAGE
+        // ============================================================
+        const STORAGE_KEY_HISTORY = 'tv2_exam_history_v1';
+        const STORAGE_KEY_NAME = 'tv2_student_name_v1';
+        const FAST_THRESHOLD_SECONDS = 120; // Dưới 2 phút gắn cờ làm quá nhanh
+
+        let currentExam = null;
+        let timerInterval = null;
+        let elapsedSeconds = 0;
+        let confirmCallback = null;
+
+        // ============================================================
+        // KHỞI TẠO
+        // ============================================================
+        window.onload = function() {
+            const savedName = localStorage.getItem(STORAGE_KEY_NAME) || '';
+            document.getElementById('student-name').value = savedName;
+            renderHomeGrid();
+            updateHistoryBadge();
+            lucide.createIcons();
+        };
+
+        function saveStudentName(val) {
+            localStorage.setItem(STORAGE_KEY_NAME, val.trim());
+        }
+
+        function getStudentName() {
+            const val = document.getElementById('student-name').value.trim();
+            return val || 'Bé Chăm Ngoan';
+        }
+
+        function getHistory() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY_HISTORY)) || [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveHistory(list) {
+            try {
+                localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(list));
+                updateHistoryBadge();
+            } catch (e) {
+                showToast('Không thể lưu lịch sử do bộ nhớ đầy!', 'error');
+            }
+        }
+
+        function updateHistoryBadge() {
+            const el = document.getElementById('history-count');
+            if (el) el.textContent = getHistory().length;
+        }
+
+        // ============================================================
+        // TIỆN ÍCH UI (TOAST & MODAL - KHÔNG DÙNG ALERT/CONFIRM)
+        // ============================================================
+        function showToast(msg, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const colors = {
+                success: 'bg-emerald-600 text-white',
+                warning: 'bg-amber-500 text-white',
+                error: 'bg-rose-600 text-white',
+                info: 'bg-sky-600 text-white'
+            };
+            const toast = document.createElement('div');
+            toast.className = `px-4 py-3 rounded-2xl shadow-lg font-bold text-sm flex items-center gap-2 animate-pop ${colors[type] || colors.info}`;
+            toast.innerHTML = `<span>${msg}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function openConfirm(title, message, onOk) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            confirmCallback = onOk;
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        document.getElementById('confirm-cancel').onclick = () => {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            confirmCallback = null;
+        };
+        document.getElementById('confirm-ok').onclick = () => {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            if (confirmCallback) confirmCallback();
+            confirmCallback = null;
+        };
+
+        // ============================================================
+        // ĐIỀU HƯỚNG VIEW
+        // ============================================================
+        function switchView(viewId) {
+            ['view-home', 'view-exam', 'view-result', 'view-history'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(viewId).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        function goHome() {
+            stopTimer();
+            switchView('view-home');
+            renderHomeGrid();
+        }
+
+        function confirmGoHome() {
+            openConfirm('Rời khỏi bài làm?', 'Tiến độ làm bài hiện tại sẽ không được lưu. Bé có chắc muốn quay về trang chủ?', goHome);
+        }
+
+        // ============================================================
+        // RENDER TRANG CHỦ
+        // ============================================================
+        function renderHomeGrid() {
+            const grid = document.getElementById('exam-grid');
+            const history = getHistory();
+            grid.innerHTML = EXAMS.map(exam => {
+                const attempts = history.filter(h => h.examId === exam.id);
+                const best = attempts.length ? Math.max(...attempts.map(a => a.percent)) : null;
+                return `
+                <div class="card-bounce bg-white rounded-3xl p-5 border-2 ${exam.borderCol} shadow-md flex flex-col justify-between cursor-pointer" onclick="startExam('${exam.id}')">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full text-xs font-extrabold text-white bg-gradient-to-r ${exam.color} shadow-sm">${exam.code}</span>
+                            <span class="text-3xl">${exam.emoji}</span>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-800 mb-1">${exam.title}</h3>
+                        <p class="text-xs font-semibold text-slate-500 mb-3">${exam.author}</p>
+                        <div class="flex flex-wrap gap-2 text-xs font-bold text-slate-600 mb-4">
+                            <span class="px-2.5 py-1 rounded-xl ${exam.bgLight}">📝 ${exam.questions.length} câu hỏi</span>
+                            ${best !== null ? `<span class="px-2.5 py-1 rounded-xl bg-emerald-50 text-emerald-700">⭐ Cao nhất: ${best}%</span>` : `<span class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-500">Chưa làm</span>`}
+                        </div>
+                    </div>
+                    <button class="w-full py-2.5 rounded-2xl font-extrabold text-white bg-gradient-to-r ${exam.color} shadow-sm hover:opacity-95 transition flex items-center justify-center gap-1.5">
+                        <span>Bắt đầu làm bài</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>`;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        // ============================================================
+        // BỘ ĐẾM THỜI GIAN
+        // ============================================================
+        function formatTime(sec) {
+            const m = String(Math.floor(sec / 60)).padStart(2, '0');
+            const s = String(sec % 60).padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function startTimer() {
+            stopTimer();
+            elapsedSeconds = 0;
+            document.getElementById('exam-timer').textContent = '00:00';
+            timerInterval = setInterval(() => {
+                elapsedSeconds++;
+                document.getElementById('exam-timer').textContent = formatTime(elapsedSeconds);
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        // ============================================================
+        // BẮT ĐẦU LÀM BÀI
+        // ============================================================
+        function startExam(examId) {
+            currentExam = EXAMS.find(e => e.id === examId);
+            if (!currentExam) return;
+
+            document.getElementById('exam-badge').textContent = currentExam.code;
+            document.getElementById('exam-title').textContent = currentExam.title;
+            document.getElementById('exam-author').textContent = currentExam.author;
+            document.getElementById('exam-passage').innerHTML = currentExam.passage
+                .map(p => `<p class="indent-6">${p}</p>`).join('');
+
+            renderQuestions(currentExam.questions);
+            startTimer();
+            switchView('view-exam');
+        }
+
+        function retakeCurrentExam() {
+            if (currentExam) startExam(currentExam.id);
+        }
+
+        function renderQuestions(questions) {
+            const container = document.getElementById('exam-questions');
+            container.innerHTML = questions.map((q, idx) => {
+                let inputHtml = '';
+                if (q.type === 'mcq') {
+                    inputHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">` +
+                        q.options.map((opt, optIdx) => `
+                            <label class="flex items-center gap-3 p-3.5 rounded-2xl border-2 border-slate-200 hover:border-sky-400 hover:bg-sky-50 cursor-pointer transition font-semibold text-slate-700 has-[:checked]:border-sky-500 has-[:checked]:bg-sky-50 has-[:checked]:text-sky-900">
+                                <input type="radio" name="q_${q.id}" value="${optIdx}" class="w-5 h-5 accent-sky-500 shrink-0">
+                                <span>${opt}</span>
+                            </label>
+                        `).join('') + `</div>`;
+                } else if (q.type === 'essay' || q.type === 'exact_text') {
+                    inputHtml = `
+                        <textarea id="input_${q.id}" rows="3" placeholder="Bé hãy viết câu trả lời vào đây nhé..."
+                            class="w-full mt-3 p-4 rounded-2xl border-2 border-slate-200 focus:border-sky-500 focus:ring-2 focus:ring-sky-100 outline-none font-medium text-slate-800 bg-slate-50/50"></textarea>
+                    `;
+                } else if (q.type === 'multi_essay') {
+                    inputHtml = `<div class="space-y-3 mt-3">` +
+                        q.prompts.map((p, i) => `
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                                <span class="font-bold text-slate-700 min-w-[200px]">${p}</span>
+                                <input type="text" id="input_${q.id}_${i}" placeholder="Điền từ chỉ đặc điểm..."
+                                    class="flex-1 px-4 py-2 rounded-xl border-2 border-slate-200 focus:border-sky-500 outline-none font-medium bg-slate-50/50">
+                            </div>
+                        `).join('') + `</div>`;
+                } else if (q.type === 'fill_blanks') {
+                    inputHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">` +
+                        q.items.map((item, i) => `
+                            <div class="flex items-center gap-1.5 bg-slate-50 p-3 rounded-2xl border-2 border-slate-200 font-bold text-slate-700">
+                                <span>${item.prefix}</span>
+                                <input type="text" id="input_${q.id}_${i}" maxlength="3" placeholder="..."
+                                    class="w-14 px-2 py-1 text-center rounded-xl border-2 border-sky-300 focus:border-sky-500 outline-none font-extrabold text-sky-700 bg-white">
+                                <span>${item.suffix}</span>
+                            </div>
+                        `).join('') + `</div>`;
+                } else if (q.type === 'classify') {
+                    inputHtml = `
+                        <div class="mt-3 p-3 rounded-2xl bg-amber-50 border border-amber-200 flex flex-wrap gap-2 mb-3">
+                            <span class="text-xs font-extrabold text-amber-800 w-full">Các từ cần xếp:</span>
+                            ${q.words.map(w => `<span class="px-3 py-1 rounded-xl bg-white border border-amber-300 font-bold text-slate-700 text-sm">${w}</span>`).join('')}
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            ${q.groups.map((g, gi) => `
+                                <div>
+                                    <label class="block text-sm font-extrabold text-sky-800 mb-1">${g.label} (cách nhau dấu phẩy):</label>
+                                    <input type="text" id="input_${q.id}_${gi}" placeholder="Ví dụ: ..."
+                                        class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-sky-500 outline-none font-medium bg-slate-50/50">
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                } else if (q.type === 'matching') {
+                    const rightOptions = ['Bộc lộ cảm xúc', 'Hỏi điều chưa biết', 'Kể lại sự việc'];
+                    inputHtml = `<div class="space-y-3 mt-3">` +
+                        q.pairs.map((pair, i) => `
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-50 p-3 rounded-2xl border-2 border-slate-200">
+                                <span class="font-bold text-slate-800">${pair.left}</span>
+                                <select id="input_${q.id}_${i}" class="px-3 py-2 rounded-xl border-2 border-sky-300 font-bold text-sky-800 bg-white outline-none">
+                                    <option value="">-- Chọn ý nối --</option>
+                                    ${rightOptions.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+                                </select>
+                            </div>
+                        `).join('') + `</div>`;
+                }
+
+                return `
+                <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-slate-100">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 font-extrabold text-xs">Câu ${q.num} • ${q.level}</span>
+                        <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-extrabold text-xs">${q.points} điểm</span>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-bold text-slate-800 leading-snug">${q.text}</h3>
+                    ${inputHtml}
+                </div>`;
+            }).join('');
+        }
+
+        // ============================================================
+        // CHẤM ĐIỂM & NỘP BÀI
+        // ============================================================
+        function confirmSubmit() {
+            openConfirm('Nộp bài thi?', 'Bé đã kiểm tra kỹ tất cả các câu hỏi chưa? Bấm Đồng ý để xem điểm nhé!', submitExam);
+        }
+
+        function normalizeStr(s) {
+            return (s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+        }
+
+        function submitExam() {
+            stopTimer();
+            const duration = elapsedSeconds;
+            const isTooFast = duration < FAST_THRESHOLD_SECONDS;
+
+            let earnedPoints = 0;
+            let totalPoints = 0;
+            const details = [];
+
+            currentExam.questions.forEach(q => {
+                totalPoints += q.points;
+                let got = 0;
+                let userAnswerText = '(Chưa trả lời)';
+                let correctAnswerText = '';
+                let status = 'wrong'; // correct | partial | wrong
+
+                if (q.type === 'mcq') {
+                    const checked = document.querySelector(`input[name="q_${q.id}"]:checked`);
+                    correctAnswerText = q.options[q.answer];
+                    if (checked) {
+                        const val = parseInt(checked.value);
+                        userAnswerText = q.options[val];
+                        if (val === q.answer) {
+                            got = q.points;
+                            status = 'correct';
+                        }
+                    }
+                } else if (q.type === 'exact_text') {
+                    const val = (document.getElementById(`input_${q.id}`)?.value || '').trim();
+                    userAnswerText = val || '(Chưa trả lời)';
+                    correctAnswerText = q.correctText;
+                    if (normalizeStr(val) === normalizeStr(q.correctText)) {
+                        got = q.points;
+                        status = 'correct';
+                    } else if (val.includes(',')) {
+                        got = q.points * 0.5;
+                        status = 'partial';
+                    }
+                } else if (q.type === 'essay') {
+                    const val = (document.getElementById(`input_${q.id}`)?.value || '').trim();
+                    userAnswerText = val || '(Chưa trả lời)';
+                    correctAnswerText = `Gợi ý mẫu: "${q.sample}"`;
+                    if (val.length >= 6) {
+                        const low = val.toLowerCase();
+                        const hit = (q.keywords || []).some(kw => low.includes(kw));
+                        if (hit) {
+                            got = q.points;
+                            status = 'correct';
+                        } else {
+                            got = q.points * 0.5;
+                            status = 'partial';
+                        }
+                    }
+                } else if (q.type === 'multi_essay') {
+                    const vals = q.prompts.map((_, i) => (document.getElementById(`input_${q.id}_${i}`)?.value || '').trim());
+                    const filled = vals.filter(v => v.length > 0).length;
+                    userAnswerText = vals.map((v, i) => `${String.fromCharCode(97 + i)}) ${v || '...'}`).join(' | ');
+                    correctAnswerText = `Gợi ý mẫu: ${q.sample}`;
+                    if (filled === q.prompts.length) {
+                        got = q.points;
+                        status = 'correct';
+                    } else if (filled > 0) {
+                        got = (q.points * filled) / q.prompts.length;
+                        status = 'partial';
+                    }
+                } else if (q.type === 'fill_blanks') {
+                    let rightCount = 0;
+                    const userParts = [];
+                    q.items.forEach((item, i) => {
+                        const v = (document.getElementById(`input_${q.id}_${i}`)?.value || '').trim().toLowerCase();
+                        userParts.push(`${item.prefix}[${v || '?'}]${item.suffix}`);
+                        if (v === item.answer.toLowerCase()) rightCount++;
+                    });
+                    userAnswerText = userParts.join(' ; ');
+                    correctAnswerText = q.items.map(it => `${it.prefix}${it.answer}${it.suffix}`).join(' ; ');
+                    got = (q.points * rightCount) / q.items.length;
+                    if (rightCount === q.items.length) status = 'correct';
+                    else if (rightCount > 0) status = 'partial';
+                } else if (q.type === 'classify') {
+                    let rightGroups = 0;
+                    const parts = [];
+                    q.groups.forEach((g, gi) => {
+                        const raw = (document.getElementById(`input_${q.id}_${gi}`)?.value || '').trim();
+                        parts.push(`${g.label}: ${raw || '(trống)'}`);
+                        const entered = raw.split(',').map(x => normalizeStr(x)).filter(Boolean);
+                        const expected = g.answers.map(x => normalizeStr(x));
+                        const matched = expected.every(e => entered.includes(e)) && entered.length === expected.length;
+                        if (matched) rightGroups++;
+                    });
+                    userAnswerText = parts.join(' | ');
+                    correctAnswerText = q.groups.map(g => `${g.label}: ${g.answers.join(', ')}`).join(' | ');
+                    got = (q.points * rightGroups) / q.groups.length;
+                    if (rightGroups === q.groups.length) status = 'correct';
+                    else if (rightGroups > 0) status = 'partial';
+                } else if (q.type === 'matching') {
+                    let rightCount = 0;
+                    const parts = [];
+                    q.pairs.forEach((p, i) => {
+                        const v = document.getElementById(`input_${q.id}_${i}`)?.value || '';
+                        parts.push(`"${p.left}" → ${v || '(chưa nối)'}`);
+                        if (v === p.right) rightCount++;
+                    });
+                    userAnswerText = parts.join(' | ');
+                    correctAnswerText = q.pairs.map(p => `"${p.left}" → ${p.right}`).join(' | ');
+                    got = (q.points * rightCount) / q.pairs.length;
+                    if (rightCount === q.pairs.length) status = 'correct';
+                    else if (rightCount > 0) status = 'partial';
+                }
+
+                earnedPoints += got;
+                details.push({
+                    num: q.num,
+                    text: q.text,
+                    points: q.points,
+                    got: Number(got.toFixed(2)),
+                    status,
+                    userAnswerText,
+                    correctAnswerText,
+                    explanation: q.explanation
+                });
+            });
+
+            earnedPoints = Number(earnedPoints.toFixed(2));
+            totalPoints = Number(totalPoints.toFixed(2));
+            const percent = Math.round((earnedPoints / totalPoints) * 100);
+            const score10 = Number(((earnedPoints / totalPoints) * 10).toFixed(1));
+
+            const record = {
+                id: 'rec_' + Date.now(),
+                examId: currentExam.id,
+                examCode: currentExam.code,
+                examTitle: currentExam.title,
+                studentName: getStudentName(),
+                date: new Date().toLocaleString('vi-VN'),
+                duration,
+                isTooFast,
+                earnedPoints,
+                totalPoints,
+                score10,
+                percent,
+                wrongQuestions: details.filter(d => d.status !== 'correct').map(d => d.num),
+                details
+            };
+
+            const history = getHistory();
+            history.unshift(record);
+            saveHistory(history);
+
+            renderResult(record);
+            switchView('view-result');
+            showToast('Đã nộp bài và lưu kết quả thành công! 🎉', 'success');
+        }
+
+        // ============================================================
+        // HIỂN THỊ KẾT QUẢ
+        // ============================================================
+        function renderResult(rec) {
+            const summary = document.getElementById('result-summary');
+            const badgeColor = rec.percent >= 80 ? 'text-emerald-600 bg-emerald-50 border-emerald-200' :
+                               rec.percent >= 50 ? 'text-amber-600 bg-amber-50 border-amber-200' :
+                               'text-rose-600 bg-rose-50 border-rose-200';
+            const praise = rec.percent >= 90 ? 'Xuất sắc quá bé ơi! 🌟' :
+                           rec.percent >= 75 ? 'Làm rất tốt, cố thêm chút nữa là đạt điểm tuyệt đối! 💪' :
+                           'Bé đã rất cố gắng! Cùng xem lại các câu chưa đúng để lần sau giỏi hơn nhé! ❤️';
+
+            summary.innerHTML = `
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="text-center md:text-left">
+                        <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-extrabold uppercase">${rec.examCode} • ${rec.examTitle}</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-2">Kết quả của ${rec.studentName}</h2>
+                        <p class="text-slate-600 font-semibold mt-1">${praise}</p>
+                        <div class="flex flex-wrap justify-center md:justify-start gap-3 mt-3 text-sm font-bold text-slate-600">
+                            <span>🕒 Thời gian: <b class="text-sky-700">${formatTime(rec.duration)}</b></span>
+                            <span>•</span>
+                            <span>📅 ${rec.date}</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="text-center px-6 py-4 rounded-3xl border-2 ${badgeColor}">
+                            <div class="text-3xl sm:text-4xl font-extrabold">${rec.earnedPoints}/${rec.totalPoints}</div>
+                            <div class="text-xs font-bold uppercase mt-1">Điểm gốc (Quy đổi: ${rec.score10}/10)</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Cảnh báo làm quá nhanh
+            const flagBanner = document.getElementById('fast-flag-banner');
+            if (rec.isTooFast) {
+                flagBanner.classList.remove('hidden');
+                document.getElementById('fast-flag-text').innerHTML =
+                    `Bé hoàn thành bài chỉ trong <b>${formatTime(rec.duration)}</b> (nhanh hơn 2 phút). Lần sau bé hãy đọc thật kỹ bài đọc và kiểm tra lại từng câu trước khi nộp bài nhé!`;
+            } else {
+                flagBanner.classList.add('hidden');
+            }
+
+            // Giấy khen
+            document.getElementById('cert-student-name').textContent = rec.studentName.toUpperCase();
+            document.getElementById('cert-exam-info').textContent = `Đã hoàn thành bài ôn tập: ${rec.examCode} – ${rec.examTitle} (${rec.earnedPoints}/${rec.totalPoints} điểm • ${rec.percent}%)`;
+            document.getElementById('cert-date').textContent = `Ngày hoàn thành: ${rec.date}`;
+
+            // Chi tiết từng câu
+            const detailsEl = document.getElementById('result-details');
+            detailsEl.innerHTML = rec.details.map(d => {
+                const statusUI = d.status === 'correct'
+                    ? { bg: 'bg-emerald-50 border-emerald-200', icon: '✅', label: 'Đạt điểm tối đa', txt: 'text-emerald-700' }
+                    : d.status === 'partial'
+                    ? { bg: 'bg-amber-50 border-amber-200', icon: '🟡', label: 'Chưa trọn điểm', txt: 'text-amber-700' }
+                    : { bg: 'bg-rose-50 border-rose-200', icon: '❌', label: 'Chưa đúng', txt: 'text-rose-700' };
+
+                return `
+                <div class="p-4 rounded-2xl border-2 ${statusUI.bg}">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                        <span class="font-extrabold text-slate-800">${statusUI.icon} Câu ${d.num}: ${d.text}</span>
+                        <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-white ${statusUI.txt} border">${statusUI.label} (${d.got}/${d.points}đ)</span>
+                    </div>
+                    <div class="text-sm mt-2 space-y-1">
+                        <p><b class="text-slate-600">Bài làm của bé:</b> <span class="font-semibold text-slate-800">${d.userAnswerText}</span></p>
+                        ${d.status !== 'correct' ? `<p><b class="text-emerald-700">Đáp án đúng / Gợi ý:</b> <span class="font-bold text-emerald-800">${d.correctAnswerText}</span></p>` : ''}
+                        <p class="text-slate-700 bg-white/70 p-2.5 rounded-xl mt-2 font-medium">💡 <b>Giải thích:</b> ${d.explanation}</p>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        // ============================================================
+        // LỊCH SỬ LÀM BÀI
+        // ============================================================
+        function showHistoryView() {
+            const list = getHistory();
+            const container = document.getElementById('history-list');
+            if (!list.length) {
+                container.innerHTML = `<div class="text-center py-10 text-slate-500 font-bold">Chưa có lịch sử làm bài nào. Bé hãy chọn một đề để bắt đầu nhé! 🌱</div>`;
+            } else {
+                container.innerHTML = list.map(rec => `
+                    <div class="p-4 rounded-2xl border-2 border-slate-100 hover:border-indigo-200 bg-slate-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-1">
+                                <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-extrabold">${rec.examCode}</span>
+                                <span class="font-extrabold text-slate-800">${rec.examTitle}</span>
+                                ${rec.isTooFast ? `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-extrabold">⚡ Làm quá nhanh</span>` : ''}
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-600 font-semibold">
+                                👤 ${rec.studentName} • 📅 ${rec.date} • 🕒 ${formatTime(rec.duration)}
+                            </p>
+                            <p class="text-xs text-slate-500 font-semibold mt-1">
+                                ${rec.wrongQuestions && rec.wrongQuestions.length ? `Câu chưa trọn điểm: <b>${rec.wrongQuestions.join(', ')}</b>` : '🎉 Đạt điểm tối đa tất cả các câu!'}
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="text-center px-3 py-1.5 rounded-xl bg-white border border-slate-200">
+                                <div class="font-extrabold text-sky-700">${rec.earnedPoints}/${rec.totalPoints}đ</div>
+                                <div class="text-[11px] font-bold text-slate-500">${rec.percent}%</div>
+                            </div>
+                            <button onclick="viewHistoryDetail('${rec.id}')" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm transition">
+                                Xem lại
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            switchView('view-history');
+        }
+
+        function viewHistoryDetail(recId) {
+            const rec = getHistory().find(h => h.id === recId);
+            if (!rec) return;
+            currentExam = EXAMS.find(e => e.id === rec.examId) || EXAMS[0];
+            renderResult(rec);
+            switchView('view-result');
+        }
+
+        function confirmClearHistory() {
+            openConfirm('Xóa toàn bộ lịch sử?', 'Toàn bộ kết quả đã lưu trên máy sẽ bị xóa. Bạn nên Xuất JSON trước khi xóa nhé!', () => {
+                saveHistory([]);
+                showHistoryView();
+                showToast('Đã xóa lịch sử làm bài.', 'info');
+            });
+        }
+
+        // ============================================================
+        // XUẤT / NHẬP FILE JSON
+        // ============================================================
+        function exportJSON() {
+            const data = {
+                app: 'OnTapTiengVietLop2',
+                exportedAt: new Date().toISOString(),
+                studentName: localStorage.getItem(STORAGE_KEY_NAME) || '',
+                history: getHistory()
+            };
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `lich-su-tieng-viet-lop-2-${new Date().toISOString().slice(0, 10)}.json`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            showToast('Đã tải xuống file sao lưu JSON! 💾', 'success');
+        }
+
+        function importJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    const importedHistory = Array.isArray(parsed) ? parsed : (parsed.history || []);
+                    if (!Array.isArray(importedHistory)) throw new Error('Invalid format');
+                    saveHistory(importedHistory);
+                    if (parsed.studentName) {
+                        document.getElementById('student-name').value = parsed.studentName;
+                        saveStudentName(parsed.studentName);
+                    }
+                    renderHomeGrid();
+                    showToast(`Đã khôi phục ${importedHistory.length} lượt làm bài! ✅`, 'success');
+                } catch (err) {
+                    showToast('File JSON không hợp lệ. Vui lòng chọn đúng file đã xuất!', 'error');
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+    </script>
+</body>
+</html>
